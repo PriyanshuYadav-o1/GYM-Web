@@ -1,0 +1,54 @@
+import React from "react";
+
+const Gallery = () => {
+  const gallery = [
+    "/img1.webp",
+    "/img2.jpg",
+    "/img3.jpg",
+    "/img4.jpg",
+    "/img7.jpg",
+    "/img8.jpg",
+    "/img5.jpg",
+    "/img6.jpg",
+  ];
+
+  return (
+    <section className="gallery">
+      <h1>BETTER BEATS BEST</h1>
+
+      <div className="images">
+        <div>
+          {gallery.slice(0, 3).map((image, index) => (
+            <img
+              key={index}
+              src={image}
+              alt={`Gym Gallery ${index + 1}`}
+            />
+          ))}
+        </div>
+
+        <div>
+          {gallery.slice(3, 6).map((image, index) => (
+            <img
+              key={index}
+              src={image}
+              alt={`Gym Gallery ${index + 4}`}
+            />
+          ))}
+        </div>
+
+        <div>
+          {gallery.slice(6, 8).map((image, index) => (
+            <img
+              key={index}
+              src={image}
+              alt={`Gym Gallery ${index + 7}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Gallery;
