@@ -9,10 +9,15 @@ export const sendEmail = async (options) => {
       user: process.env.SMTP_MAIL,
       pass: process.env.SMTP_PASSWORD,
     },
-    tls: {
-      rejectUnauthorized: false,
-    },
   });
+
+  try {
+    await transporter.verify();
+    console.log("✅ SMTP Connected Successfully");
+  } catch (err) {
+    console.error("❌ SMTP Verify Error:", err);
+    throw err;
+  }
 
   const mailOptions = {
     from: process.env.SMTP_MAIL,
@@ -23,5 +28,6 @@ export const sendEmail = async (options) => {
 Email of User: ${options.userEmail}`,
   };
 
-  await transporter.sendMail(mailOptions);
+  const info = await transporter.sendMail(mailOptions);
+  console.log("✅ Email Sent:", info.response);
 };
